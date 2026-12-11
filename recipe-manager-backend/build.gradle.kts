@@ -1,10 +1,10 @@
 plugins {
-    kotlin("jvm") version "2.4.10"
-    kotlin("plugin.spring") version "2.4.10"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    kotlin("plugin.jpa") version "2.4.10"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    kotlin("plugin.jpa") version "2.5.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("com.github.ben-manes.versions") version "0.67.0"
 }
 
@@ -57,6 +57,20 @@ allOpen {
     annotation("jakarta.persistence.Entity")
     annotation("jakarta.persistence.MappedSuperclass")
     annotation("jakarta.persistence.Embeddable")
+}
+
+ktlint {
+    version.set("1.8.0")
+}
+
+// The Spring Boot BOM (via io.spring.dependency-management) applies to all configurations
+// and would bump ktlint's embedded Kotlin compiler to the project's Kotlin version.
+configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin") {
+            useVersion("2.2.21")
+        }
+    }
 }
 
 tasks.withType<Test> {
