@@ -40,7 +40,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-security-test")
     testImplementation("org.springframework.security:spring-security-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testImplementation("io.kotest:kotest-runner-junit5:6.2.7")
+    testImplementation("io.kotest:kotest-runner-junit5:6.3.0")
     testImplementation("io.kotest:kotest-assertions-core:6.2.7")
     testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("com.ninja-squad:springmockk:5.0.1")
